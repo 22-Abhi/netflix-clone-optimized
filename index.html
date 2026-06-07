@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Watch Netflix movies and TV shows online or stream right to your smart TV, game console, PC, Mac, mobile, tablet and more. Optimised rendering performance.">
+  <meta name="robots" content="index, follow">
+  <title>Netflix Clone - High Performance Stream</title>
+  <link rel="icon" type="image/x-icon" href="https://assets.nflxext.com/us/ffe/siteui/common/icons/nficon2016.ico">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Sticky Transparent Header -->
+  <header class="navbar" id="main-navbar">
+    <div class="nav-left">
+      <a href="#" class="logo" id="nav-logo">Netflix</a>
+      <ul class="nav-menu">
+        <li class="active" id="menu-home"><a href="#">Home</a></li>
+        <li id="menu-tv"><a href="#">TV Shows</a></li>
+        <li id="menu-movies"><a href="#">Movies</a></li>
+        <li id="menu-popular"><a href="#">New & Popular</a></li>
+        <li id="menu-list"><a href="#">My List</a></li>
+        <li id="menu-upload" style="display: none;"><a href="#" style="color: #ffc107; font-weight: bold;">＋ Upload Title</a></li>
+      </ul>
+    </div>
+    
+    <div class="nav-right">
+      <!-- Expanding Search Input -->
+      <div class="search-container" id="search-container">
+        <button class="search-icon-btn" id="search-toggle-btn" aria-label="Search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </button>
+        <input type="text" class="search-input" id="search-input-field" placeholder="Titles, people, genres..." autocomplete="off">
+      </div>
+      
+      <!-- Profile Switcher Container -->
+      <div class="profile-container" id="profile-container">
+        <div class="profile-icon" id="profile-btn" title="Switch User Profile">V</div>
+        <div class="profile-dropdown" id="profile-dropdown">
+          <div class="dropdown-item active" data-role="viewer">
+            <span class="avatar-circle avatar-viewer">V</span>
+            <div>
+              <div class="profile-name">Viewer</div>
+              <small>Read-only Mode</small>
+            </div>
+          </div>
+          <div class="dropdown-item" data-role="uploader">
+            <span class="avatar-circle avatar-uploader">U</span>
+            <div>
+              <div class="profile-name">Uploader</div>
+              <small>Creator Mode</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Homepage (Visible by default) -->
+  <main id="homepage-content">
+    
+    <!-- Hero Banner with Cinematic Preview -->
+    <section class="hero-banner" id="hero-banner">
+      <div class="hero-banner-content">
+        <h1 class="hero-title" id="hero-title">Cosmic Odyssey</h1>
+        <div class="hero-meta">
+          <span class="match-badge" id="hero-match">98% Match</span>
+          <span id="hero-year">2025</span>
+          <span class="badge-hd">Ultra 4K</span>
+          <span id="hero-duration">2h 49m</span>
+        </div>
+        <p class="hero-synopsis" id="hero-synopsis">
+          In the near future, a daring crew of astronauts embarks on a high-stakes voyage to a newly discovered wormhole near Saturn, testing the limits of human endurance and physics.
+        </p>
+        <div class="hero-buttons">
+          <button class="btn btn-play" id="hero-play-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg>
+            Play
+          </button>
+          <button class="btn btn-info" id="hero-info-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+            More Info
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Movie Category Rows (Containers will be lazily initialized when visible) -->
+    <section class="rows-container" id="rows-container">
+      <!-- Rows will be injected and virtualized dynamically -->
+      <div class="movie-row originals" id="row-originals" data-row-id="originals" data-title="Netflix Originals"></div>
+      <div class="movie-row" id="row-personalized" data-row-id="personalized" data-title="Top Picks For You"></div>
+      <div class="movie-row" id="row-trending" data-row-id="trending" data-title="Trending Now"></div>
+      <div class="movie-row" id="row-action" data-row-id="action" data-title="Action Thrillers"></div>
+      <div class="movie-row" id="row-comedy" data-row-id="comedy" data-title="Comedies"></div>
+      <div class="movie-row" id="row-scifi" data-row-id="scifi" data-title="Sci-Fi & Fantasy"></div>
+      <div class="movie-row" id="row-horror" data-row-id="horror" data-title="Horror Movies"></div>
+      <div class="movie-row" id="row-documentary" data-row-id="documentary" data-title="Documentaries"></div>
+    </section>
+  </main>
+
+  <!-- Search & Category Grid Page (Hidden by default, shown when query is active) -->
+  <section class="search-results-page" id="search-results-page">
+    <h2 class="search-results-header" id="search-results-header">Search Results</h2>
+    <div class="search-results-grid" id="search-results-grid">
+      <!-- Results populated here -->
+    </div>
+  </section>
+
+  <!-- Custom Video Player Overlay -->
+  <div class="video-player-overlay" id="video-player-overlay">
+    <button class="player-back-btn" id="player-back-btn" aria-label="Back to Browse">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12,19 5,12 12,5"></polyline></svg>
+    </button>
+    
+    <video class="player-video" id="player-video-element" preload="metadata"></video>
+    
+    <!-- Custom Video Controls -->
+    <div class="player-controls" id="player-controls">
+      <!-- Timeline Scrubber -->
+      <div class="player-scrubber-container">
+        <div class="player-scrubber" id="player-scrubber">
+          <div class="player-scrubber-progress" id="player-scrubber-progress">
+            <div class="player-scrubber-handle"></div>
+          </div>
+        </div>
+        <span class="player-time" id="player-time-display">00:00 / 00:00</span>
+      </div>
+      
+      <!-- Button Controls -->
+      <div class="player-actions-container">
+        <div class="player-left-actions">
+          <button class="player-btn" id="player-play-btn" aria-label="Play">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" id="play-icon"><polygon points="5,3 19,12 5,21"></polygon></svg>
+          </button>
+          
+          <button class="player-btn" id="player-rewind-btn" aria-label="Rewind 10 seconds" title="Rewind 10s">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 2v6h6M2.66 15.57a10 10 0 1 0-.57-8.38l5.67-5.67"/></svg>
+          </button>
+          
+          <button class="player-btn" id="player-forward-btn" aria-label="Forward 10 seconds" title="Forward 10s">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1 .57-8.38l-5.67-5.67"/></svg>
+          </button>
+          
+          <!-- Volume Controls -->
+          <div class="volume-container">
+            <button class="player-btn" id="player-volume-btn" aria-label="Mute">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" id="volume-icon"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <div class="volume-slider" id="player-volume-slider">
+              <div class="volume-progress" id="player-volume-progress"></div>
+            </div>
+          </div>
+          
+          <div class="player-title-display" id="player-title-display">Cosmic Odyssey</div>
+        </div>
+        
+        <div class="player-right-actions">
+          <button class="player-btn" id="player-fullscreen-btn" aria-label="Toggle Fullscreen">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Modal Container -->
+  <div class="modal-overlay" id="detail-modal">
+    <div class="modal-container">
+      <button class="modal-close-btn" id="modal-close-btn" aria-label="Close details">✕</button>
+      
+      <!-- Video / Image Header of Modal -->
+      <div class="modal-header" id="modal-header-bg">
+        <video class="modal-header-video" id="modal-header-video" autoplay loop muted playsinline></video>
+        <div class="modal-header-controls">
+          <h2 class="modal-header-title" id="modal-title">Movie Title</h2>
+          <div class="modal-actions">
+            <button class="btn btn-play" id="modal-play-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="5,3 19,12 5,21"></polygon></svg>
+              Play
+            </button>
+            <button class="btn-round" id="modal-list-btn" title="Add to My List">＋</button>
+            <button class="btn-round" id="modal-like-btn" title="Like This Movie">👍</button>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Text details & Recommendations inside Modal -->
+      <div class="modal-body">
+        <div class="modal-info-grid">
+          <div class="modal-info-left">
+            <div class="hero-meta" style="margin-bottom: 15px;">
+              <span class="match-badge" id="modal-match">98% Match</span>
+              <span id="modal-year">2024</span>
+              <span class="badge-hd" id="modal-rating">PG-13</span>
+              <span id="modal-duration">2h 15m</span>
+              <span class="badge-hd">HD</span>
+            </div>
+            <p class="modal-synopsis" id="modal-synopsis">Movie description goes here...</p>
+          </div>
+          <div class="modal-info-right">
+            <div class="modal-meta-list">
+              <div class="modal-meta-item" id="modal-cast">
+                <span>Cast: </span>Actor 1, Actor 2, Actor 3
+              </div>
+              <div class="modal-meta-item" id="modal-genres">
+                <span>Genres: </span>Action, Sci-Fi
+              </div>
+              <div class="modal-meta-item" id="modal-tags">
+                <span>This Movie Is: </span>Futuristic, Space, Mind-bending
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- More Like This Grid -->
+        <div class="more-like-this-section">
+          <h3 class="more-like-this-title">More Like This</h3>
+          <div class="more-like-this-grid" id="modal-recommendations-grid">
+            <!-- Dynamic Jaccard Similarity matches injected here -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Upload Movie Modal Container -->
+  <div class="modal-overlay" id="upload-modal">
+    <div class="modal-container" style="max-width: 600px;">
+      <button class="modal-close-btn" id="upload-close-btn" aria-label="Close upload">✕</button>
+      <div class="modal-body" style="padding: 30px;">
+        <h2 style="font-size: 1.8rem; font-weight: 700; margin-bottom: 20px; color: #ffffff; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">Upload New Title</h2>
+        <form class="upload-form" id="movie-upload-form" novalidate style="display: flex; flex-direction: column; gap: 15px;">
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="upload-title" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Title *</label>
+            <input type="text" id="upload-title" placeholder="e.g., Space Raiders" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Title is required</span>
+          </div>
+          
+          <div class="form-group-row" style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-genre" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Genre *</label>
+              <select id="upload-genre" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem; height: 38px;">
+                <option value="" disabled selected>Select Genre</option>
+                <option value="Action">Action</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Sci-Fi">Sci-Fi & Fantasy</option>
+                <option value="Horror">Horror</option>
+                <option value="Documentary">Documentary</option>
+              </select>
+              <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Genre is required</span>
+            </div>
+            
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-rating" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Rating *</label>
+              <select id="upload-rating" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem; height: 38px;">
+                <option value="PG-13">PG-13</option>
+                <option value="R">R</option>
+                <option value="TV-MA">TV-MA</option>
+                <option value="PG">PG</option>
+                <option value="G">G</option>
+              </select>
+              <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Rating is required</span>
+            </div>
+          </div>
+
+          <div class="form-group-row" style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-year" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Release Year *</label>
+              <input type="number" id="upload-year" min="1900" max="2027" value="2026" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+              <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Valid year is required</span>
+            </div>
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-duration" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Duration *</label>
+              <input type="text" id="upload-duration" placeholder="e.g., 2h 15m or 1 Season" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+              <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Duration is required</span>
+            </div>
+          </div>
+          
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="upload-video-url" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Video Stream URL (MP4) *</label>
+            <input type="url" id="upload-video-url" placeholder="https://example.com/stream.mp4" value="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Valid URL is required</span>
+          </div>
+
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="upload-backdrop-url" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Backdrop Image URL (Horizontal) *</label>
+            <input type="url" id="upload-backdrop-url" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=1600&q=80" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Valid image URL is required</span>
+          </div>
+
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="upload-poster-url" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Poster Image URL (Vertical) *</label>
+            <input type="url" id="upload-poster-url" placeholder="https://images.unsplash.com/..." value="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80" required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Valid image URL is required</span>
+          </div>
+
+          <div class="form-group" style="display: flex; flex-direction: column; gap: 5px;">
+            <label for="upload-description" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Synopsis *</label>
+            <textarea id="upload-description" rows="3" placeholder="Write a short summary..." required style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem; font-family: inherit; resize: none;"></textarea>
+            <span class="error-msg" style="color: #e50914; font-size: 0.75rem; display: none;">Synopsis is required</span>
+          </div>
+
+          <div class="form-group-row" style="display: flex; gap: 15px;">
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-cast" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Cast (comma-separated)</label>
+              <input type="text" id="upload-cast" placeholder="e.g., Tom Cruise, Will Smith" style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            </div>
+            <div class="form-group" style="flex: 1; display: flex; flex-direction: column; gap: 5px;">
+              <label for="upload-tags" style="font-size: 0.85rem; color: #b3b3b3; font-weight: 500;">Tags (comma-separated)</label>
+              <input type="text" id="upload-tags" placeholder="e.g., alien, futuristic, intense" style="background-color: #333; border: 1px solid transparent; color: #fff; padding: 10px; border-radius: 4px; outline: none; font-size: 0.9rem;">
+            </div>
+          </div>
+
+          <div class="upload-form-buttons" style="display: flex; justify-content: flex-end; gap: 15px; margin-top: 15px;">
+            <button type="button" class="btn btn-info" id="upload-cancel-btn" style="padding: 10px 24px; font-size: 0.9rem;">Cancel</button>
+            <button type="submit" class="btn btn-play" id="upload-submit-btn" style="padding: 10px 24px; font-size: 0.9rem; background-color: var(--netflix-red); color: white;">Submit Title</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Real-Time Algorithmic Performance Stats Widget -->
+  <div class="performance-monitor" id="perf-monitor">
+    <div>DOM Nodes: <span id="perf-dom-nodes">0</span></div>
+    <div>Total Movies in DB: <span id="perf-total-movies">0</span></div>
+    <div style="font-weight: bold; border-top: 1px solid rgba(255, 255, 255, 0.2); padding-top: 4px;">
+      Optimization: <span id="perf-saving">0%</span>
+    </div>
+  </div>
+
+  <!-- Standard Footer -->
+  <footer class="footer">
+    <div class="footer-links">
+      <a href="#">Audio Description</a>
+      <a href="#">Help Center</a>
+      <a href="#">Gift Cards</a>
+      <a href="#">Media Center</a>
+      <a href="#">Investor Relations</a>
+      <a href="#">Jobs</a>
+      <a href="#">Terms of Use</a>
+      <a href="#">Privacy</a>
+      <a href="#">Legal Notices</a>
+      <a href="#">Cookie Preferences</a>
+      <a href="#">Corporate Information</a>
+      <a href="#">Contact Us</a>
+    </div>
+    <div class="copyright">
+      &copy; 2026 Netflix Clone. Built with Vanilla JS & Jaccard Optimization Algorithms.
+    </div>
+  </footer>
+
+  <!-- Code Injection -->
+  <script src="data.js"></script>
+  <script src="algorithms/virtualizer.js"></script>
+  <script src="algorithms/recommender.js"></script>
+  <script src="algorithms/search.js"></script>
+  <script src="algorithms/cache.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
