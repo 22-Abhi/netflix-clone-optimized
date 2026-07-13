@@ -45,6 +45,48 @@ const SERVERS = [
     dlURL: "https://la.speedtest.clouvider.net/backend/garbage.php",
     ulURL: "https://la.speedtest.clouvider.net/backend/empty.php",
     location: "US"
+  },
+  {
+    name: "Los Angeles, USA (Sharktech)",
+    pingURL: "https://laxspeed.sharktech.net/backend/empty.php",
+    dlURL: "https://laxspeed.sharktech.net/backend/garbage.php",
+    ulURL: "https://laxspeed.sharktech.net/backend/empty.php",
+    location: "US"
+  },
+  {
+    name: "Chicago, USA (Sharktech)",
+    pingURL: "https://chispeed.sharktech.net/backend/empty.php",
+    dlURL: "https://chispeed.sharktech.net/backend/garbage.php",
+    ulURL: "https://chispeed.sharktech.net/backend/empty.php",
+    location: "US"
+  },
+  {
+    name: "Denver, USA (Sharktech)",
+    pingURL: "https://denspeed.sharktech.net/backend/empty.php",
+    dlURL: "https://denspeed.sharktech.net/backend/garbage.php",
+    ulURL: "https://denspeed.sharktech.net/backend/empty.php",
+    location: "US"
+  },
+  {
+    name: "Las Vegas, USA (Sharktech)",
+    pingURL: "https://lasspeed.sharktech.net/backend/empty.php",
+    dlURL: "https://lasspeed.sharktech.net/backend/garbage.php",
+    ulURL: "https://lasspeed.sharktech.net/backend/empty.php",
+    location: "US"
+  },
+  {
+    name: "Amsterdam, Netherlands (Sharktech)",
+    pingURL: "https://amsspeed.sharktech.net/backend/empty.php",
+    dlURL: "https://amsspeed.sharktech.net/backend/garbage.php",
+    ulURL: "https://amsspeed.sharktech.net/backend/empty.php",
+    location: "NL"
+  },
+  {
+    name: "Volzhsky, Russia (PowerNet)",
+    pingURL: "https://speedtest.powernet.com.ru/backend/empty.php",
+    dlURL: "https://speedtest.powernet.com.ru/backend/garbage.php",
+    ulURL: "https://speedtest.powernet.com.ru/backend/empty.php",
+    location: "RU"
   }
 ];
 
